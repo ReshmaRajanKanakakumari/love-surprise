@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <title>For My Husband ❤️</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      margin-top: 100px;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      position: absolute;
+      background-color: gray;
+      color: white;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    img {
+      margin: 10px;
+      border-radius: 10px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<h2>Will you be my Valentine? 💖</h2>
+
+<button id="yesBtn" onclick="nextPage()">Yes 💕</button> <button id="noBtn">No 😜</button>
+
+<p id="message"></p>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+
+let hoverCount = 0;
+
+noBtn.addEventListener("mouseover", function () {
+hoverCount++;
+
+const x = Math.random() * (window.innerWidth - 100);
+const y = Math.random() * (window.innerHeight - 50);
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+
+if (hoverCount === 1) {
+message.innerText = "No button is a bit shy 😜";
+}
+
+if (hoverCount === 2) {
+message.innerText = "I'm sorry 😅 No option... just click YES my darling ❤️";
+noBtn.style.display = "none";
+}
+});
+
+  function nextPage() {
+    document.body.innerHTML = `
+      <h2>Type i love you pondatti,miss you my baby reshma to unlock your surprise 💝</h2>
+      <input id="nameInput" placeholder="Enter name"/>
+      <br><br>
+      <button onclick="checkName()">Submit</button>
+    `;
+
+
+    
+  }
+
+  function checkName() {
+    const name = document.getElementById("nameInput").value.toLowerCase();
+
+    if (name === "i love you pondatti,miss you my baby reshma") {
+      showLove();
+    } else {
+      alert("Wrong answer 😜 Try again!");
+    }
+  }
+
+  function showLove() {
+    document.body.innerHTML = `<h2 id="title"></h2>
+  <p id="text"></p>
+  <div id="gallery"></div>`;
+
+    // Step 1: Show title
+    setTimeout(() => {
+    document.getElementById("title").innerText = "I Love You ❤️ Vimal";
+    }, 1000);
+
+    // Step 2: Show message
+    setTimeout(() => {
+    document.getElementById("text").innerText = "You are my forever 💕 and my life";
+    }, 3000);
+
+    // Step 3: Show images one by one
+    const images = ["mlp1.jpeg", "mlp2.jpeg", "sp1.jpeg", "kwp2.jpeg", "kwp1.jpeg"];
+
+    images.forEach((img, index) => {
+    setTimeout(() => {
+    const imageElement = document.createElement("img");
+    imageElement.src = img;
+    imageElement.width = 200;
+    imageElement.style.margin = "10px";
+    imageElement.style.borderRadius = "10px";
+
+      document.getElementById("gallery").appendChild(imageElement);
+    }, 5000 + index * 2000); // delay between each image
+
+  });
+  }
+</script>
+
+</body>
+</html>
